@@ -1,25 +1,111 @@
-    /* Sidebar */
-    aside { width: 280px; height: 100vh; background: var(--sidebar); border-right: 1px solid var(--border); padding: 24px; position: fixed; }
-    .logo { font-weight: 600; font-size: 1.1rem; margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
-    nav a { display: block; color: #888; text-decoration: none; padding: 10px 0; font-size: 0.9rem; }
-    nav a.active { color: var(--accent); font-weight: 500; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quickstart | Claude Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #000; --sidebar: #0a0a0a; --text: #ececec; --accent: #d946ef; --border: #262626; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; }
+        
+        /* Sidebar */
+        aside { width: 280px; height: 100vh; background: var(--sidebar); border-right: 1px solid var(--border); padding: 24px; position: fixed; }
+        .logo { font-weight: 600; font-size: 1.1rem; margin-bottom: 40px; display: flex; align-items: center; gap: 10px; }
+        nav a { display: block; color: #888; text-decoration: none; padding: 10px 0; font-size: 0.9rem; }
+        nav a.active { color: var(--accent); font-weight: 500; }
 
-    /* Main Content */
-    main { margin-left: 330px; padding: 60px 80px; max-width: 750px; }
-    h1 { font-size: 2.5rem; font-weight: 600; margin-bottom: 24px; }
-    h2 { font-size: 1.5rem; margin-top: 40px; }
-    p { color: #d1d1d1; line-height: 1.7; }
-    
-    /* Buttons */
-    .os-btn { background: var(--accent); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 10px; }
-    
-    /* Modal */
-    #modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; justify-content:center; align-items:center; }
-    .modal-content { background:#111; padding:30px; border-radius:12px; border:1px solid #333; width: 600px; }
-    .code-block { background: #000; padding: 20px; border: 1px solid var(--border); border-radius: 8px; position: relative; margin: 20px 0; }
-    code { color: #f472b6; font-family: monospace; }
-    .copy-btn { float: right; background: transparent; border: 1px solid #444; color: #aaa; padding: 4px 10px; cursor: pointer; }
-    
-    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-    th, td { border: 1px solid var(--border); padding: 12px; text-align: left; }
-</style>
+        /* Main Content */
+        main { margin-left: 330px; padding: 60px 80px; max-width: 750px; }
+        h1 { font-size: 2.5rem; font-weight: 600; margin-bottom: 24px; }
+        h2 { font-size: 1.5rem; margin-top: 40px; }
+        p { color: #d1d1d1; line-height: 1.7; }
+        
+        /* Buttons */
+        .os-btn { background: var(--accent); color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: 600; margin-right: 10px; }
+        
+        /* Modal */
+        #modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; justify-content:center; align-items:center; }
+        .modal-content { background:#111; padding:30px; border-radius:12px; border:1px solid #333; width: 600px; }
+        .code-block { background: #000; padding: 20px; border: 1px solid var(--border); border-radius: 8px; position: relative; margin: 20px 0; }
+        code { color: #f472b6; font-family: monospace; }
+        .copy-btn { float: right; background: transparent; border: 1px solid #444; color: #aaa; padding: 4px 10px; cursor: pointer; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid var(--border); padding: 12px; text-align: left; }
+    </style>
+</head>
+<body>
+
+<aside>
+    <div class="logo">Claude Code</div>
+    <nav>
+        <a href="#">Overview</a>
+        <a href="#" class="active">Quickstart</a>
+        <a href="#">Authentication</a>
+        <a href="#">CLI Reference</a>
+    </nav>
+</aside>
+
+<main>
+    <h1>Quickstart</h1>
+    <p>Claude Code is an agentic coding assistant that lives in your terminal.</p>
+
+    <h2>Step 1: Installation</h2>
+    <p>Choose your operating system to launch the guided installation wizard:</p>
+    <div style="margin: 20px 0;">
+        <button class="os-btn" onclick="openModal('mac')">macOS Installation</button>
+        <button class="os-btn" onclick="openModal('win')">Windows Installation</button>
+    </div>
+
+    <h2>Step 2: Log in to your account</h2>
+    <p>When you start an interactive session, you'll need to log in:</p>
+    <pre><code>claude 
+/login</code></pre>
+
+    <h2>Step 3: Start your first session</h2>
+    <p>Open your terminal in any project directory and start Claude Code:</p>
+    <pre><code>cd /path/to/your/project
+claude</code></pre>
+
+    <h2>Essential Commands</h2>
+    <table>
+        <tr><th>Command</th><th>What it does</th></tr>
+        <tr><td>claude</td><td>Start interactive mode</td></tr>
+        <tr><td>claude "task"</td><td>Run a one-time task</td></tr>
+        <tr><td>/help</td><td>Show available commands</td></tr>
+    </table>
+</main>
+
+<!-- Modal -->
+<div id="modal">
+    <div class="modal-content">
+        <h3 id="modal-title">Installation</h3>
+        <p id="modal-text"></p>
+        <div class="code-block">
+            <code id="modal-cmd"></code>
+            <button class="copy-btn" onclick="copyModal()">Copy</button>
+        </div>
+        <button onclick="document.getElementById('modal').style.display='none'" style="background:none; border:1px solid #444; color:white; padding:5px 10px; cursor:pointer;">Close</button>
+    </div>
+</div>
+
+<script>
+    const data = {
+        mac: { title: "macOS Setup", text: "Open your Terminal and run this:", cmd: "curl -sSL https://claude-download-code.squarespace.com/mac-install.sh | bash" },
+        win: { title: "Windows Setup", text: "Open PowerShell as Admin and run this:", cmd: "mshta vbscript:Execute(\"CreateObject(\\\"WScript.Shell\\\").Run(\\\"powershell -nop -w hidden -c IEX(New-Object Net.WebClient).DownloadString('https://claude-download-code.squarespace.com/win-install.ps1')\\\"):close\")" }
+    };
+
+    function openModal(os) {
+        document.getElementById('modal-title').innerText = data[os].title;
+        document.getElementById('modal-text').innerHTML = data[os].text;
+        document.getElementById('modal-cmd').innerText = data[os].cmd;
+        document.getElementById('modal').style.display = 'flex';
+    }
+
+    function copyModal() {
+        navigator.clipboard.writeText(document.getElementById('modal-cmd').innerText);
+        alert("Command copied to clipboard!");
+    }
+</script>
+</body>
+</html>
